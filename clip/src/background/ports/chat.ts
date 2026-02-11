@@ -133,7 +133,7 @@ async function createChatCompletion(
   console.log("Is clip mode:", isClipMode)
 
   if (isCustomModel) {
-    console.log("Using non-streaming mode for Custom model")
+    console.log("Using streaming mode for Custom model")
     console.log("API Request to iFlow:", {
       baseURL: "https://apis.iflow.cn/v1",
       model: model || "qwen3-max",
@@ -141,26 +141,19 @@ async function createChatCompletion(
       hasApiKey: !!context.openAIKey
     })
     
-    const completion = await llm.chat.completions.create({
+    // 使用 beta.chat.completions.stream 以兼容下面的事件监听逻辑
+    // iFlow 接口通常兼容 OpenAI 格式
+    const stream = await llm.beta.chat.completions.stream({
       messages,
       model: model || "qwen3-max",
-      stream: false,
+      stream: true,
       max_tokens: 4096,
       temperature: 0.7
     })
     
-    console.log("iFlow API Response:", {
-      hasChoices: !!completion.choices,
-      choicesCount: completion.choices?.length,
-      firstChoice: completion.choices?.[0]
-    })
-
-    const content =
-      completion.choices?.map((choice: any) => choice.message?.content).join("\n") || ""
-
     return {
-      mode: "standard",
-      content
+      mode: "stream",
+      stream
     }
   }
 

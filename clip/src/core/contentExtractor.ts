@@ -92,7 +92,7 @@ export function detectSourceType(url: string): "youtube" | "bilibili" | "webpage
 /**
  * 主入口：统一内容提取
  * 四层流水线：特定 Handler → Readability → Fallback → PostProcess（字符串清洗）
- */
+ */ 
 export async function extractContent(): Promise<ExtractedContent> {
   const url = location.href
   console.log("🔍 Starting content extraction for:", url)

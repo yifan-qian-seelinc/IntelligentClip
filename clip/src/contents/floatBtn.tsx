@@ -556,7 +556,7 @@ const floatButton = () => { // 悬浮按钮主组件
 
   //直接保存整页
   const handleSave = async () => {
-    if (!checkContext()) {
+    if (!checkContext()) { //检查上下文
       // showNotification("⚠️ 扩展已重载，请刷新页面", "warning")
       showNotification(t("floatBtnNotificationExtensionReloaded"), "warning")
       return
