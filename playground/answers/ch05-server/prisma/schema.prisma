@@ -1,0 +1,75 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+/// 和插件 clip-db.ts 里 Clip.source 的取值一致
+enum ClipSource {
+  youtube
+  bilibili
+  webpage
+  chat
+  other
+  screenshot
+}
+
+model User {
+  id           String             @id @default(uuid()) @db.Uuid
+  email        String             @unique
+  passwordHash String             @map("password_hash")
+  role         Role               @default(USER)
+  createdAt    DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  clips        Clip[]
+  feishu       FeishuIntegration?
+
+  @@map("users")
+}
+
+model Clip {
+  id             String     @id @default(uuid()) @db.Uuid
+  userId         String     @map("user_id") @db.Uuid
+  user           User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  source         ClipSource
+  url            String     @db.VarChar(2048)
+  title          String     @db.VarChar(500)
+  rawTextSnippet String     @default("") @map("raw_text_snippet")
+  rawTextFull    String?    @map("raw_text_full")
+  summary        String     @default("")
+  keyPoints      String[]   @default([]) @map("key_points")
+  tags           String[]   @default([])
+  rating         Int?       @db.SmallInt
+  notes          String?
+  syncedToFeishu Boolean    @default(false) @map("synced_to_feishu")
+  feishuRecordId String?    @map("feishu_record_id")
+  // 插件里的时间是毫秒时间戳，所以精度用 3（毫秒）就够了
+  createdAt      DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([userId, url])
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("clips")
+}
+
+model FeishuIntegration {
+  userId             String   @id @map("user_id") @db.Uuid
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  appId              String   @map("app_id")
+  appToken           String   @map("app_token")
+  tableId            String   @map("table_id")
+  /// AES-256-GCM 加密后的 App Secret，格式见 src/feishu/secret-box.ts
+  appSecretEncrypted String   @map("app_secret_encrypted")
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("feishu_integrations")
+}
