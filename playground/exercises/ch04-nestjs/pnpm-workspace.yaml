@@ -1,0 +1,6 @@
+allowBuilds:
+  '@nestjs/core': false
+  '@scarf/scarf': false
+  esbuild: true
+  prisma: true
+  '@prisma/engines': true

@@ -1,0 +1,6 @@
+node_modules
+*.local.csv
+.env
+.pglite-data
+exercises/ch03-sql-prisma/02-prisma-todo/generated
+.verify

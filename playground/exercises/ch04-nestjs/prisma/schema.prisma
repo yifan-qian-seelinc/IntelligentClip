@@ -1,0 +1,29 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// TODO（第 3 步）：定义用户和待办事项。e2e 测试会直接查这些表名和列名，必须一致：
+//
+// 枚举 Role：USER、ADMIN
+//
+// 模型 User，表名 users：
+//   id            uuid 主键，数据库生成
+//   email         唯一
+//   passwordHash  列名 password_hash
+//   role          Role，默认 USER
+//   createdAt     列名 created_at，默认当前时间，Timestamptz(6)
+//   与 Todo 一对多
+//
+// 模型 Todo，表名 todos：
+//   id、title（最长 200）、done（默认 false）、createdAt（同上）
+//   userId        列名 user_id，外键指向 users.id；用户被删除时他的 todo 一起删除
+//   想一想：列表接口按 userId 过滤、按 done 过滤、按 createdAt 排序，应该建什么索引？
+//
+// 写完后执行：pnpm db:migrate --name init

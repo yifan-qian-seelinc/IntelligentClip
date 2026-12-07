@@ -1,0 +1,52 @@
+{
+  "name": "playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "prisma generate",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "s1": "vitest run exercises/ch01-node-core",
+    "s1:watch": "vitest exercises/ch01-node-core",
+    "s1:gen-csv": "node --import tsx exercises/ch01-node-core/milestone-csv-stats/gen-data.ts",
+    "s1:csv": "node --import tsx exercises/ch01-node-core/milestone-csv-stats/cli.ts",
+    "s2": "vitest run exercises/ch02-http-express",
+    "s2:watch": "vitest exercises/ch02-http-express",
+    "s2:raw": "node --import tsx exercises/ch02-http-express/01-raw-http/server.ts",
+    "s2:dev": "node --watch --import tsx exercises/ch02-http-express/02-express-todo/main.ts",
+    "s3": "vitest run exercises/ch03-sql-prisma/01-sql",
+    "s3:watch": "vitest exercises/ch03-sql-prisma/01-sql",
+    "s3:db": "docker compose -f exercises/ch03-sql-prisma/docker-compose.yml up -d",
+    "s3:db:lite": "pglite-server --db=exercises/ch03-sql-prisma/.pglite-data --port=5432 --max-connections=10",
+    "s3:migrate": "prisma migrate dev",
+    "s3:generate": "prisma generate",
+    "s3:studio": "prisma studio",
+    "s3:milestone": "prisma generate && vitest run exercises/ch03-sql-prisma/02-prisma-todo",
+    "s6": "vitest run exercises/ch06-job-ready",
+    "verify:answers": "node scripts/verify-answers.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@electric-sql/pglite-socket": "^0.3.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.4",
+    "@types/pg": "^8.23.1",
+    "@types/supertest": "^7.2.1",
+    "prisma": "7.10.1",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,9 @@
+order_id,date,category,amount,user_id
+1,2026-01-01,book,12.50,u1
+2,2026-01-01,music,8.10,u2
+3,2026-01-02,book,7.20,u1
+
+4,2026-01-02,video,N/A,u3
+5,2026-01-03,video,30.00
+6,2026-01-03,music,1.90,u4
+7,2026-01-04,book,0.30,u2

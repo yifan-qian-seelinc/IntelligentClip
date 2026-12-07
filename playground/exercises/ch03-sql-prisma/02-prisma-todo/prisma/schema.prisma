@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// TODO：定义 Todo 模型，字段要能对应阶段 2 的 Todo 类型（id、title、done、createdAt）。
+// 要求：
+// - 表名为 todos，created_at 列名用下划线风格（提示：@@map、@map）
+// - id 是数据库生成的 uuid（提示：@default(uuid()) 和 @db.Uuid）
+// - title 最长 200 个字符，done 默认 false，createdAt 默认当前时间
+// - createdAt 用 @db.Timestamptz(6)，精确到微秒
+// - 注意：PGlite 的时钟只精确到毫秒，同一毫秒内连续插入的数据 createdAt 会相同，
+//   只按 createdAt 排序时它们的先后是随机的。想一想：加一个什么列，能让排序永远稳定？
+// - 列表接口会按 done 过滤、按 createdAt 排序，想一想应该建什么索引（提示：@@index）
+//
+// 写完后执行：pnpm s3:migrate --name init
