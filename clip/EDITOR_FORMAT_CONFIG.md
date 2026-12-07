@@ -56,7 +56,7 @@ au BufWritePre *.js,*.jsx,*.ts,*.tsx,*.json,*.css,*.scss,*.html CocCommand edito
 你也可以使用以下命令手动格式化整个项目：
 
 ```bash
-npx prettier --write .
+pnpm exec prettier --write .
 ```
 
 ## 故障排除

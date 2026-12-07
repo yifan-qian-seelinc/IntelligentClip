@@ -21,24 +21,24 @@
 #### **步骤 1：安装依赖**
 
 ```bash
-npm install -D shadcn @radix-ui/react-slot @radix-ui/react-primitive
-npm install -D class-variance-authority clsx tailwind-merge
+pnpm add -D shadcn @radix-ui/react-slot @radix-ui/react-primitive
+pnpm add -D class-variance-authority clsx tailwind-merge
 ```
 
 #### **步骤 2：自动生成组件**
 
 ```bash
 # 添加 Button 组件
-npx shadcn@latest add button
+pnpm dlx shadcn@latest add button
 
 # 添加 Card 组件
-npx shadcn@latest add card
+pnpm dlx shadcn@latest add card
 
 # 添加 Input 组件
-npx shadcn@latest add input
+pnpm dlx shadcn@latest add input
 
 # 或一次性添加多个
-npx shadcn@latest add button card input
+pnpm dlx shadcn@latest add button card input
 ```
 
 完成！shadcn/ui 会自动生成所有必需的文件和配置。
@@ -528,52 +528,52 @@ export function MyComponent() {
 
 ```bash
 # 添加单个组件
-npx shadcn@latest add checkbox
+pnpm dlx shadcn@latest add checkbox
 
 # 添加多个组件
-npx shadcn@latest add checkbox radio toggle
+pnpm dlx shadcn@latest add checkbox radio toggle
 
 # 查看可用组件列表
-npx shadcn@latest --help
+pnpm dlx shadcn@latest --help
 ```
 
 **常用组件示例**：
 
 ```bash
 # 表单相关
-npx shadcn@latest add checkbox     # 复选框
-npx shadcn@latest add radio        # 单选框
-npx shadcn@latest add switch       # 开关
+pnpm dlx shadcn@latest add checkbox     # 复选框
+pnpm dlx shadcn@latest add radio        # 单选框
+pnpm dlx shadcn@latest add switch       # 开关
 
 # 选择器
-npx shadcn@latest add select       # 下拉选择
-npx shadcn@latest add combobox     # 组合框（支持搜索）
+pnpm dlx shadcn@latest add select       # 下拉选择
+pnpm dlx shadcn@latest add combobox     # 组合框（支持搜索）
 
 # 对话框
-npx shadcn@latest add dialog       # 模态对话框
-npx shadcn@latest add alert-dialog # 警告对话框
+pnpm dlx shadcn@latest add dialog       # 模态对话框
+pnpm dlx shadcn@latest add alert-dialog # 警告对话框
 
 # 弹出/菜单
-npx shadcn@latest add popover      # 弹出框
-npx shadcn@latest add dropdown-menu # 下拉菜单
+pnpm dlx shadcn@latest add popover      # 弹出框
+pnpm dlx shadcn@latest add dropdown-menu # 下拉菜单
 
 # 标签页
-npx shadcn@latest add tabs         # 标签页
-npx shadcn@latest add accordion    # 手风琴
+pnpm dlx shadcn@latest add tabs         # 标签页
+pnpm dlx shadcn@latest add accordion    # 手风琴
 
 # 提示
-npx shadcn@latest add toast        # 吐司提示
-npx shadcn@latest add sonner       # Sonner 吐司库
-npx shadcn@latest add tooltip      # 工具提示
+pnpm dlx shadcn@latest add toast        # 吐司提示
+pnpm dlx shadcn@latest add sonner       # Sonner 吐司库
+pnpm dlx shadcn@latest add tooltip      # 工具提示
 
 # 加载/进度
-npx shadcn@latest add progress     # 进度条
-npx shadcn@latest add skeleton     # 骨架屏
+pnpm dlx shadcn@latest add progress     # 进度条
+pnpm dlx shadcn@latest add skeleton     # 骨架屏
 
 # 其他
-npx shadcn@latest add badge        # 徽章
-npx shadcn@latest add avatar       # 头像
-npx shadcn@latest add pagination   # 分页
+pnpm dlx shadcn@latest add badge        # 徽章
+pnpm dlx shadcn@latest add avatar       # 头像
+pnpm dlx shadcn@latest add pagination   # 分页
 ```
 
 **完整组件库**: https://ui.shadcn.com/docs/components/accordion
@@ -614,7 +614,7 @@ export function MyForm() {
 ```bash
 # 清除缓存并重试
 rm -r node_modules/.pnpm
-npx shadcn@latest add checkbox --force
+pnpm dlx shadcn@latest add checkbox --force
 
 # 或手动复制：访问 https://ui.shadcn.com/docs/components/accordion
 # 复制源代码到 src/components/ui/ 目录即可
@@ -713,9 +713,9 @@ shadcn/ui 有 50+ 个预制组件，包括：
 
 **A**:
 ```bash
-npm run dev      # 启动开发服务器
-npm run build    # 构建生产版本
-npm run package  # 打包为 .zip（用于发布到商店）
+pnpm dev      # 启动开发服务器
+pnpm build    # 构建生产版本
+pnpm package  # 打包为 .zip（用于发布到商店）
 ```
 
 ---
@@ -791,8 +791,8 @@ import "./style.css"
 
 如果遇到问题，请检查：
 
-1. ✅ 确保所有依赖都已安装（`npm install`）
-2. ✅ 确保开发服务器正在运行（`npm run dev`）
+1. ✅ 确保所有依赖都已安装（`pnpm install`）
+2. ✅ 确保开发服务器正在运行（`pnpm dev`）
 3. ✅ 尝试重启 VS Code 和开发服务器
 4. ✅ 检查浏览器控制台和终端的错误信息
 
