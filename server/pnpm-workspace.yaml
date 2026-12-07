@@ -1,0 +1,8 @@
+allowBuilds:
+  '@nestjs/core': false
+  '@scarf/scarf': false
+  esbuild: true
+  prisma: true
+  '@prisma/engines': true
+  msgpackr-extract: true
+  redis-memory-server: true

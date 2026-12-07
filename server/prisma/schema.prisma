@@ -1,0 +1,20 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// TODO：按 README 每周的任务逐步加模型，每次改完执行 pnpm db:migrate --name <这次改动的名字>。
+// e2e 测试只会直接查下面这几个表名和列名，其它的你可以自由设计：
+//
+// 第 13 周  users 表：id（uuid）、email（唯一）、password_hash、role（枚举 USER / ADMIN）、created_at
+//          可以直接把阶段 4 的 User 模型拿过来。
+// 第 15 周  clips 表：字段参考插件的 clip/src/lib/clip-db.ts 里的 Clip 类型，至少要有 user_id 外键。
+//          想一想：同一个用户不能重复收藏同一个 url，这个约束应该放在哪一层？
+// 第 16 周  feishu_integrations 表：每个用户一条，保存 app_id、app_token、table_id，
+//          以及加密后的 App Secret。测试会检查这个表里查不到 App Secret 的明文。
